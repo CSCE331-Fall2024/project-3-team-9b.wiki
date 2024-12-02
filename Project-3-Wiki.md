@@ -72,3 +72,17 @@ The repository is organized into several folders to help manage various componen
     - **`MenuBoard.png`**: Screenshot of the Panda Express menu board.
     - **`Plate.png`**: Example of a Panda Express plate option.
 
+- **Root Files**: The root directory contains configuration and setup files essential for managing and running the Panda Express POS project. Below is a detailed description of each file:
+  - **`.env`**: Environment configuration file for storing sensitive data like API keys and environment variables.
+  - **`.eslintrc.json`**: ESLint configuration file that enforces coding standards and best practices for the project. 
+  - **`.gitignore`**: A file specifying files and directories to be ignored by Git.
+  - **`next.config.ts`**: A configuration file for customizing the Next.js framework.
+  - **`next-env.d.ts`**: A TypeScript declaration file for enabling type definitions specific to Next.js.
+  - **`package.json`**: Metadata file for managing the project's dependencies, scripts, and settings.
+  - **`package-lock.json`**: Locks the exact versions of dependencies installed, ensuring consistency across environments.
+  - **`postcss.config.mjs`**: Configures PostCSS for processing CSS files and enabling Tailwind CSS.
+  - **`README.md`**: A markdown file providing a high-level overview of the project.
+  - **`tailwind.config.ts`**: Tailwind CSS configuration file for customizing the framework’s styling.
+  - **`tsconfig.json`**: The TypeScript configuration file.
+  - **`upload.py`**: A Python script used for uploading datasets and fine-tuning models using OpenAI's API.
+
