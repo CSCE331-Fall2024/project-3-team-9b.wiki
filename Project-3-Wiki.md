@@ -7,6 +7,8 @@ Welcome to the `project-3-team-9b` repository! This project is a software soluti
 2. **POS System with Manager Statistics**: A robust point-of-sale system allowing managers to track inventory, employee productivity, and sales.
 3. **Customer Ordering Kiosk**: A self-service kiosk for customers to place their orders quickly and easily.
 
+---
+
 ## Project Folder Structure
 The repository is organized into several folders to help manage various components of the project:
 
@@ -24,5 +26,49 @@ The repository is organized into several folders to help manage various componen
   - **`Scrum 11/22.pdf`**: Discusses major updates, including the manager view and additional features like chatbot API integration.
   - **`Scrum 11/25.pdf`**: A final check-in before the presentation, focusing on completing and testing tasks, especially related to the manager view and chatbot dataset.
 
+- **`public/`**: Contains all image assets used across the project, including menu items, weather icons, and system graphics.
+  - **Menu Items:**
+    - **`ApplePieRoll.png`**: Image of Panda Express Apple Pie Roll dessert.
+    - **`BeijingBeef.png`**: Beijing Beef dish with crispy beef and peppers.
+    - **`BlackPepperSirloinSteak.png`**: Black Pepper Sirloin Steak entree.
+    - **`BroccoliBeef.png`**: Broccoli and beef entree.
+    - **`ChickenEggRoll.png`**: Fried Chicken Egg Rolls.
+    - **`ChowMein.png`**: Panda Express Chow Mein side dish.
+    - **`CreamCheeseRangoon.png`**: Cream Cheese Rangoons appetizer.
+    - **`Dumplings.png`**: Dumplings served as an appetizer.
+    - **`FriedRice.png`**: Classic Fried Rice side dish.
+    - **`GrilledTeriyakiChicken.png`**: Grilled Teriyaki Chicken entree.
+    - **`HoneySesameChickenBreast.png`**: Honey Sesame Chicken Breast entree.
+    - **`HoneyWalnutShrimp.png`**: Honey Walnut Shrimp entree.
+    - **`HotOnesBlazingBourbonChicken.png`**: Blazing Bourbon Chicken entree from Hot Ones.
+    - **`KungPaoChicken.png`**: Kung Pao Chicken entree with peanuts and veggies.
+    - **`MushroomChicken.png`**: Mushroom Chicken entree with vegetables.
+    - **`StringBeanChickenBreast.png`**: String Bean Chicken Breast entree.
+    - **`SweetFireChickenBreast.png`**: Sweet Fire Chicken Breast entree with pineapple.
+    - **`TheOriginalOrangeChicken.png`**: Iconic Original Orange Chicken entree.
+    - **`VeggieOrangeChicken.png`**: Plant-based Veggie Orange Chicken entree.
+    - **`VeggieSpringRoll.png`**: Fried Veggie Spring Rolls served as an appetizer.
+    - **`WhiteSteamedRice.png`**: Classic White Steamed Rice side dish.
 
+  - **Drinks:**
+    - **`Coca-Cola.png`**: Glass of Coca-Cola.
+    - **`DietCoke.png`**: Glass of Diet Coke.
+    - **`IcedTea.png`**: Glass of iced tea.
+    - **`MinuteMaidLemonade.png`**: Glass of Minute Maid Lemonade.
+    - **`Sprite.png`**: Glass of Sprite.
+    - **`FantaOrange.png`**: Glass of Fanta Orange soda.
+    - **`BottledWater.png`**: Bottled water available in Panda Express.
+
+  - **Weather Icons:**
+    - **`cloudy.png`**: Icon representing cloudy weather.
+    - **`rainy.png`**: Icon representing rainy weather.
+    - **`sunny.png`**: Icon representing sunny weather.
+
+  - **Other Pictures:**
+    - **`a_la_carte.png`**: Represents the customizable a la carte menu.
+    - **`bigger_plate.png`**: Panda Express Bigger Plate combination image.
+    - **`Bowl.png`**: Example of a Panda Express bowl option.
+    - **`ShoppingCart.png`**: Icon representing a shopping cart.
+    - **`MenuBoard.png`**: Screenshot of the Panda Express menu board.
+    - **`Plate.png`**: Example of a Panda Express plate option.
 
