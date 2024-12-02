@@ -1,4 +1,4 @@
-# Project Wiki: Panda Express POS and Customer Engagement System
+# Project Wiki: Panda Express POS and Customer Ordering Kiosk
 
 ## Project Overview
 Welcome to the `project-3-team-9b` repository! This project is a software solution designed for Panda Express to enhance operational efficiency and improve customer engagement. The system includes the following major components:
