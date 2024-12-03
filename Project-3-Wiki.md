@@ -12,10 +12,12 @@ Welcome to the `project-3-team-9b` repository! This project is a software soluti
 ## Project Folder Structure
 This sections provides the breakdown and organization of our project. While it is clearly large that is due to the fact that this is a very large project and took roughly two months of effort. It is import to note that many of the small file received a quick and concise summary while the larger files that we spent more time on received the class and function breakdown. The following is the project breakdown into the several folders and many files that make it up:
 
-### **`datasets/`**: Contains preprocessed datasets used to simulate customer queries and provide assistant responses for training or testing conversational assistants.
+### **`datasets/`**: 
+Contains preprocessed datasets used to simulate customer queries and provide assistant responses for training or testing conversational assistants.
   - **`dataset_prepared.jsonl`**: A JSONL file containing simulated conversations about Panda Express menu items.
   
-### **`scrums/`**: Contains meeting notes documenting the progress and tasks discussed during Scrum meetings.
+### **`scrums/`**: 
+Contains meeting notes documenting the progress and tasks discussed during Scrum meetings.
   - **`Scrum 10/25.pdf`**: Discusses the first meeting, where the team set up project organization and task assignments.
   - **`Scrum 10/28.pdf`**: Reviews the first sprint's progress, including database interaction and basic feature implementation like the login page.
   - **`Scrum 11/4.pdf`**: Reflects on Sprint 1 accomplishments, detailing progress on manager and cashier views, and planning for Sprint 2.
@@ -26,7 +28,8 @@ This sections provides the breakdown and organization of our project. While it i
   - **`Scrum 11/22.pdf`**: Discusses major updates, including the manager view and additional features like chatbot API integration.
   - **`Scrum 11/25.pdf`**: A final check-in before the presentation, focusing on completing and testing tasks, especially related to the manager view and chatbot dataset.
 
-### **`public/`**: Contains all image assets used across the project, including menu items, weather icons, and system graphics.
+### **`public/`**: 
+Contains all image assets used across the project, including menu items, weather icons, and system graphics.
   - **Menu Items:**
     - **`ApplePieRoll.png`**: Image of Panda Express Apple Pie Roll dessert.
     - **`BeijingBeef.png`**: Beijing Beef dish with crispy beef and peppers.
@@ -73,13 +76,13 @@ This sections provides the breakdown and organization of our project. While it i
     - **`Plate.png`**: Example of a Panda Express plate option.
 
 ### **`src/app`**:
-  - **`_components/`**:
+  #### **`_components/`**:
     - **`login.js`**: Manages Google Login, decodes JWT tokens, and fetches employee data from the backend.
     - **`logout.js`**: Handles Google Logout by clearing session data and providing user feedback.
     - **`shoppingCart.tsx`**: Displays and manages the shopping cart, including item adjustments and dynamic price updates.
     - **`shoppingData.tsx`**: Manages the data structure and logic for items in the shopping cart, including quantity updates and data synchronization.
 
-  - **`api/`**:
+  #### **`api/`**:
     - **`chatBot/`**:
       - **`route.ts`**:
         - **Function: `POST(req: Request)`**
@@ -733,7 +736,8 @@ This sections provides the breakdown and organization of our project. While it i
         - Page is not used.
 
 
-### **Root Files**: The root directory contains configuration and setup files essential for managing and running the Panda Express POS project. Below is a detailed description of each file:
+### **Root Files**: 
+The root directory contains configuration and setup files essential for managing and running the Panda Express POS project. Below is a detailed description of each file:
   - **`.env`**: Environment configuration file for storing sensitive data like API keys and environment variables.
   - **`.eslintrc.json`**: ESLint configuration file that enforces coding standards and best practices for the project. 
   - **`.gitignore`**: A file specifying files and directories to be ignored by Git.
