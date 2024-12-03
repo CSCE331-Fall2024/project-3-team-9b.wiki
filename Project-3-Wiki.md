@@ -73,7 +73,7 @@ This sections provides the breakdown and organization of our project. While it i
     - **`Plate.png`**: Example of a Panda Express plate option.
 
 ### **`src/app`**:
-  - **`_components/`**:
+  #### **`_components/`**:
     - **`login.js`**: Manages Google Login, decodes JWT tokens, and fetches employee data from the backend.
     - **`logout.js`**: Handles Google Logout by clearing session data and providing user feedback.
     - **`shoppingCart.tsx`**: Displays and manages the shopping cart, including item adjustments and dynamic price updates.
@@ -398,12 +398,128 @@ This sections provides the breakdown and organization of our project. While it i
 
   - **`cashierView/`**:
       - **`page.tsx`**:
+        - **Component: `CashierView`**
+          - **Purpose**: Renders the cashier interface for managing customer orders and transactions.
+          - **Logic**:
+            - Displays tabs for menu categories (sides, entrees, appetizers, drinks).
+            - Handles order creation, size selection, item addition, and transaction submission.
+            - Integrates with backend APIs for fetching menu items and submitting transaction data.
+          - **State Variables**:
+            - `activeTab`: Tracks the currently selected menu tab.
+            - `selectedSize`: The chosen size for the current order.
+            - `currentOrder`: Stores items added to the current order.
+            - `previousOrders`: Maintains a list of completed orders in the current transaction.
+            - `totalCost`: Accumulates the total transaction cost.
+            - `currentOrderSubtotal`: Tracks the subtotal for the current order.
+            - `items`: Holds the fetched menu items for the selected tab.
+            - `loading`: Indicates loading state for menu item fetching.
+            - `error`: Stores any errors encountered during item fetching.
+            - `isALaCarte`: Determines if the current order is "A La Carte."
+
+        - **Function: `useEffect` (Fetching Menu Items)**
+          - **Purpose**: Fetches menu items for the active tab (e.g., sides, entrees) when the tab changes.
+          - **Logic**:
+            1. Determines the API endpoint based on the active tab.
+            2. Fetches menu data and processes it to mark item availability.
+            3. Updates the `items` state or sets an error message.
+
+        - **Function: `handleTabChange(tab: string)`**
+          - **Purpose**: Changes the active menu tab and resets the item state.
+          - **Logic**:
+            - Sets the new active tab.
+            - Resets the `items` state and error state.
+            - Triggers the loading state for fetching new data.
+
+        - **Function: `handleSizeSelection(size: 'Bowl' | 'Plate' | 'Bigger Plate' | 'A La Carte')`**
+          - **Purpose**: Selects the size for the current order and resets order-specific states.
+          - **Logic**:
+            1. Updates `selectedSize` and initializes the `currentOrder`.
+            2. Sets the base price for the selected size.
+            3. Updates the total transaction cost.
+
+        - **Function: `handleAddToOrder(item: Food)`**
+          - **Purpose**: Adds a selected item to the current order.
+          - **Logic**:
+            1. Checks if the item can be added based on size limits and availability.
+            2. Calculates additional costs for premium items, appetizers, drinks, and "A La Carte" pricing.
+            3. Updates `currentOrder`, `currentOrderSubtotal`, and `totalCost`.
+
+         - **Function: `handleSubmitOrder()`**
+           - **Purpose**: Submits the current order after validating size and item requirements.
+           - **Logic**:
+             1. Ensures the order meets size limits or is "A La Carte."
+             2. Alerts the cashier if more items are needed.
+             3. Finalizes the order by adding it to `previousOrders` and resetting the order state.
+
+        - **Function: `handleFinishTransaction()`**
+          - **Purpose**: Finalizes the transaction by submitting all orders and updating the backend.
+          - **Logic**:
+            1. Checks if there are orders to submit.
+            2. Sends the transaction data to the backend via the `/api/finishCashierTransaction` endpoint.
+            3. Updates inventory ingredient quantities by calling `/api/decrementIngredients`.
+            4. Resets all transaction-related states.
+
+        - **Function: `handleReset()`**
+          - **Purpose**: Resets the current order without affecting the total transaction cost.
+          - **Logic**:
+            - Clears the selected size and current order.
+            - Deducts the current order subtotal from the total cost.
 
   - **`chatBotView/`**:
       - **`page.tsx`**:
+        - **Component: `Chatbot`**
+          - **Purpose**: Provides an interactive chatbot UI for user input and bot responses.
+          - **Logic**:
+            - Accepts user input via a text field.
+            - Sends the input to the chatbot API (`/api/chatBot`) for processing.
+            - Displays the conversation history with styled messages for the user and bot.
+            - Supports toggling between minimized and expanded states.
+
+        - **Function: `handleInputChange`**
+          - **Purpose**: Updates the state with the user's input.
+          - **Logic**:
+            1. Captures the value entered in the text input field.
+            2. Updates the `input` state with the new value.
+
+        - **Function: `handleSubmit`**
+          - **Purpose**: Sends the user's message to the chatbot API and displays the response.
+          - **Logic**:
+            1. Validates that the input is not empty.
+            2. Sends a POST request to the `/api/chatBot` endpoint with the message.
+            3. Parses the response and appends both the user's message and the bot's reply to the `responses` state.
+            4. Clears the input field after submission.
+            5. Handles errors by displaying an error message in the chat window.
+
+        - **Function: `toggleMinimize`**
+          - **Purpose**: Toggles the chatbot UI between minimized and expanded states.
+          - **Logic**:
+            1. Updates the `isMinimized` state to show or hide the chat content.
 
   - **`customerView/`**:
       - **`page.tsx`**:
+        - **Component: `CustomerView`**
+          - **Purpose**: Enables customers to view and choose meal sizes while dynamically updating the shopping data context for the selected size.
+          - **Logic**:
+            - Fetches meal size data from the `/api/fetchSizes` endpoint on component load.
+            - Displays meal size options as clickable cards.
+            - Updates the shopping data context to reflect the selected size, price, and number of entrees.
+            - Redirects customers to the sides selection page upon choosing a size.
+
+        - **Function: `useEffect`**
+          - **Purpose**: Fetches meal size data from the server when the component is mounted.
+          - **Logic**:
+            1. Sends a `GET` request to `/api/fetchSizes`.
+            2. Stores the fetched data in the `sizes` state.
+            3. Handles potential errors by logging them to the console.
+  
+        - **Function: `changeShoppingData` (via `Link` click handler)**
+          - **Purpose**: Updates the shopping data context with the selected size details.
+          - **Logic**:
+            1. Determines the selected size based on `size_id`.
+            2. Updates the shopping data context (`shoppingData`) with:
+               - Number of entrees (`numEntrees`).
+               - Current price (`currentPrice`).
+               - Selected size ID (`size`).
 
   - **`drinks/`**:
       - **`page.tsx`**:
