@@ -73,7 +73,7 @@ This sections provides the breakdown and organization of our project. While it i
     - **`Plate.png`**: Example of a Panda Express plate option.
 
 ### **`src/app`**:
-  #### **`_components/`**:
+  - **`_components/`**:
     - **`login.js`**: Manages Google Login, decodes JWT tokens, and fetches employee data from the backend.
     - **`logout.js`**: Handles Google Logout by clearing session data and providing user feedback.
     - **`shoppingCart.tsx`**: Displays and manages the shopping cart, including item adjustments and dynamic price updates.
@@ -523,46 +523,214 @@ This sections provides the breakdown and organization of our project. While it i
 
   - **`drinks/`**:
       - **`page.tsx`**:
+        - **Component: `Drinks`**
+          - **Purpose**: Displays a list of drink options for customers to select and add to their shopping cart.
+          - **Logic**:
+            - Fetches drink data from the `/api/fetchDrinks` endpoint on component load.
+            - Displays each drink as a card with its image, name, calorie count, and availability status.
+            - Updates the shopping cart context upon selecting a drink.
+
+        - **Function: `useEffect`**
+          - **Purpose**: Fetches the list of drinks from the backend when the component is mounted.
+          - **Logic**:
+            1. Sends a `GET` request to `/api/fetchDrinks`.
+            2. Processes the response and stores the drink data in the `drinks` state.
+            3. Logs the fetched data for debugging purposes.
+
+        - **Function: `removeSpace`**
+          - **Purpose**: Removes spaces from a string to generate valid file paths for images.
+          - **Logic**:
+            1. Accepts a string as input.
+            2. Replaces all spaces with empty strings.
+            3. Returns the modified string.
+
+        - **Function: `handleDrinkSelect`**
+          - **Purpose**: Toggles the selection of a drink.
+          - **Logic**:
+            1. Checks if the selected drink is already active.
+            2. Toggles selection by updating the `selectedDrink` state.
+
+        - **Function: `handleAddToCart`**
+          - **Purpose**: Adds the selected drink to the shopping cart.
+          - **Logic**:
+            1. Finds the selected drink in the `drinks` state using the `selectedDrink` ID.
+            2. Updates the `shoppingData` context:
+               - Increments the current price by $2.
+               - Appends the selected drink to the cart items.
+            3. Resets the `selectedDrink` state.
 
   - **`employees/`**:
       - **`page.tsx`**:
+        - **Component: `EmployeesPage`**
+          - **Purpose**: Displays a list of employees with details such as name, position, gender, and salary in a card format.
+          - **Logic**:
+            - Fetches employee data from the `/api/fetchEmployees` endpoint when the component mounts.
+            - Maps the fetched data to display employee information in individual cards.
+
+        - **Function: `useEffect`**
+          - **Purpose**: Fetches the list of employees from the backend on component mount.
+          - **Logic**:
+            1. Sends a `GET` request to `/api/fetchEmployees`.
+            2. Parses the response JSON to retrieve employee data.
+            3. Updates the `employees` state with the retrieved data.
+            4. Logs any errors that occur during the fetch.
 
   - **`entrees/`**:
       - **`page.tsx`**:
+        - **Component: `Entrees`**
+          - **Purpose**: Displays a list of entree items for selection and integrates with the shopping cart to manage selections.
+
+        - **Function: `useEffect`**
+          - **Purpose**: Fetches entree data from the server upon component mount.
+          - **Logic**:
+            1. Sends a `GET` request to `/api/fetchEntrees`.
+            2. Parses the response JSON to retrieve entree data.
+            3. Updates the `entrees` state with the fetched data.
+
+        - **Function: `removeSpace`**
+          - **Purpose**: Removes spaces from a string (used to format file paths for images).
+          - **Logic**:
+            - Takes a string as input and returns a new string with all spaces removed.
+
+        - **Function: `handleEntreeSelect`**
+          - **Purpose**: Handles the selection of an entree.
+          - **Logic**:
+            - Toggles selection of the entree when clicked.
+            - Allows only one entree to be selected at a time.
+
+        - **Function: `handleAddToCart`**
+          - **Purpose**: Adds the selected entree to the shopping cart.
+          - **Logic**:
+            1. Checks if an entree is selected and available.
+            2. Adjusts the price based on:
+               - Premium status.
+               - Meal size.
+            3. Updates the shopping cart context with the selected entree and updated price.
+            4. Resets the `selectedEntree` state to `null`.
 
   - **`inventory/`**:
       - **`page.tsx`**:
+        - **Component: `InventoryPage`**
+          - **Purpose**: Provides an overview of the ingredient inventory, including their names and quantities.
+
+        - **Function: `useEffect`**
+          - **Purpose**: Fetches ingredient data from the server upon component mount.
+          - **Logic**:
+            1. Sends a `GET` request to `/api/fetchInventory`.
+            2. Parses the response JSON to retrieve ingredient data.
+            3. Updates the `ingredients` state with the fetched data.
+            4. Handles and logs errors if the API call fails.
 
   - **`itemIngredientCount/`**:
       - **`page.tsx`**:
+        - **Component: `ItemIngredientCountPage`**
+          - **Purpose**: Provides a breakdown of the number of ingredients used for each menu item.
+
+        - **Function: `useEffect`**
+          - **Purpose**: Fetches menu item ingredient count data from the server upon component mount.
+          - **Logic**:
+            1. Sends a `GET` request to `/api/fetchItemIngredientCount`.
+            2. Parses the response JSON to retrieve menu item data.
+            3. Updates the `items` state with the fetched data.
+            4. Handles and logs errors if the API call fails.
 
   - **`managerView/`**:
       - **`page.tsx`**:
+        - **Component: `ManagerView`**
+          - **Purpose**: To provide a comprehensive dashboard for managers to manage and monitor business operations.
+
+        - **Function: `fetchData`**
+          - **Purpose**: Fetches data for the active tab when the tab changes.
+          - **Logic**:
+            - Determines the API endpoint based on the `activeTab`.
+            - Fetches data and updates the corresponding state variable.
+            - Handles errors gracefully by logging them.
+
+        - **Function: `handleTabChange`**
+          - **Purpose**: Changes the active tab.
+          - **Logic**:
+            - Updates the `activeTab` state to the selected tab.
+
+        - **Function: `handleUpdatePrice`**
+          - **Purpose**: Updates the price of a menu item based on the input.
+          - **Logic**:
+            - Sends a `POST` request with the new price and size ID.
+            - Updates the local state with the new price.
 
   - **`menuBoardView/`**:
       - **`page.tsx`**:
+        - **Component: `MenuBoardView`**
+          - **Purpose**: Displays the full menu board for users in an organized and visually appealing format.
+
+        - **Function: `foodDisplaySquare`**
+          - **Purpose**: Creates a visual display for a single menu item, including its image and name.
+          - **Parameters**:
+              - `urlName`: A string representing the URL of the menu item's image.
+              - `name`: A string representing the menu item's name.
+          - **Return Value**: A JSX element displaying the menu item's image and name in a styled container.
 
   - **`peakSalesDay/`**:
       - **`page.tsx`**:
+        - **Component: `PeakSalesDayPage`**
+          - **Purpose**: Displays a historical list of peak sales days and their associated revenue.
+          - **Features**:
+            - Fetches peak sales data from the `/api/fetchPeakSalesDay` endpoint.
+            - Renders the sales date and total revenue for each record in a visually appealing card format.
 
   - **`realisticSalesHistory/`**:
       - **`page.tsx`**:
+        - **Component: `RealisticSalesHistoryPage`**
+          - **Purpose**: Presents a breakdown of sales data on an hourly basis, including the number of orders and revenue for each hour.
+          - **Features**:
+            - Fetches sales history data from the `/api/fetchRealisticSalesHistory` endpoint.
+            - Displays the data in responsive cards for each hour of the day.
 
   - **`sides/`**:
       - **`page.tsx`**:
+        - **Component: `Sides`**
+          - **Purpose**: Displays available sides and allows customers to add selected sides to their shopping cart.
+          - **Features**:
+            - Fetches sides data dynamically from the API.
+            - Supports interactive selection and visual feedback for selected items.
+            - Integrates with a global shopping cart context to track selected items.
 
   - **`weather/`**:
       - **`page.tsx`**:
+        - **Component: `Sides`**
+          - **Purpose**: Displays available sides and allows customers to add selected sides to their shopping cart.
+          - **Features**:
+            - Fetches sides data dynamically from the API.
+            - Supports interactive selection and visual feedback for selected items.
+            - Integrates with a global shopping cart context to track selected items.
+
       - **`WeatherWidget.tsx`**:
+        - **Component: `WeatherWidget`**
+          - **Purpose**: Displays current weather data for College Station in a compact widget.
+          - **Features**:
+            - Fetches weather data from an API endpoint.
+            - Handles errors gracefully with user-friendly messages.
+            - Displays weather details, including temperature, condition, and an icon.
 
   - **`weeklySalesHistory/`**:
       - **`page.tsx`**:
+        - **Component: `WeeklySalesHistoryPage`**
+          - **Purpose**: Fetch and display the weekly sales history, including the total orders processed for each week.
+          - **Features**:
+            - Dynamically fetches sales data for each week.
+            - Displays the data in a grid layout with a card for each week.
+            - Provides responsive design and hover effects for a polished look.
 
   - **`xReport/`**:
       - **`page.tsx`**:
+        - **Component: `XReportPage`**
+          - **Purpose**: Fetch and display hourly sales and employee data for the X Report.
+          - **Features**:
+            - Retrieves hourly sales data and the top-performing employee for each hour.
+            - Renders the data in an intuitive card-based layout.
 
   - **`zReport/`**:
       - **`page.tsx`**:
+        - Page is not used.
 
 
 ### **Root Files**: The root directory contains configuration and setup files essential for managing and running the Panda Express POS project. Below is a detailed description of each file:
