@@ -72,6 +72,71 @@ The repository is organized into several folders to help manage various componen
     - **`MenuBoard.png`**: Screenshot of the Panda Express menu board.
     - **`Plate.png`**: Example of a Panda Express plate option.
 
+- **`src/app`**:
+  - **`_components/`**:
+    - **`login.js`**: Manages Google Login, decodes JWT tokens, and fetches employee data from the backend.
+    - **`logout.js`**: Handles Google Logout by clearing session data and providing user feedback.
+    - **`shoppingCart.tsx`**: Displays and manages the shopping cart, including item adjustments and dynamic price updates.
+    - **`shoppingData.tsx`**: Manages the data structure and logic for items in the shopping cart, including quantity updates and data synchronization.
+
+  - **`api/`**:
+    - **`chatBot`**:
+      - **`__`**:
+
+    - **`checkout`**:
+      - **`__`**:
+
+    - **`decrementIngredients`**:
+      - **`__`**:
+
+    - **`employeeLookup`**:
+      - **`__`**:
+
+    - **`fetchAppetizers`**:
+      - **`__`**:
+
+    - **`fetchDrinks`**:
+      - **`__`**:
+
+    - **`fetchEmployees`**:
+      - **`__`**:
+
+    - **`fetchEntrees`**:
+      - **`__`**:
+
+    - **`fetchInventory`**:
+      - **`__`**:
+
+    - **`fetchItemIngredientCount`**:
+      - **`__`**:
+
+    - **`fetchPeakSalesDay`**:
+      - **`__`**:
+
+    - **`fetchRealisticSalesHistory`**:
+      - **`__`**:
+
+    - **`fetchSides`**:
+      - **`__`**:
+
+    - **`fetchSizes`**:
+      - **`__`**:
+
+    - **`fetchWeather`**:
+      - **`__`**:
+
+    - **`fetchWeeklySalesHistory`**:
+      - **`__`**:
+
+    - **`fetchXReport`**:
+      - **`__`**:
+
+    - **`fetchZReport`**:
+      - **`__`**:
+
+    - **`finishCashierTransaction`**:
+      - **`__`**:
+
 - **Root Files**: The root directory contains configuration and setup files essential for managing and running the Panda Express POS project. Below is a detailed description of each file:
   - **`.env`**: Environment configuration file for storing sensitive data like API keys and environment variables.
   - **`.eslintrc.json`**: ESLint configuration file that enforces coding standards and best practices for the project. 
