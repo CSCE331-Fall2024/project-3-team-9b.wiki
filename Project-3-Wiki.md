@@ -98,21 +98,93 @@ This sections provides the breakdown and organization of our project. While it i
 
     - **`checkout/`**:
       - **`route.ts`**:
+        - `POST(request: Request)`
+           - **Purpose**: Processes a list of food items from the request, decrements their quantities in the database, and handles errors with 
+             transaction management.
+           - **Parameters**:
+             - `request` (Request): The incoming HTTP request containing a JSON array of food names.
+           - **Logic**:
+             1. Establishes a connection to the PostgreSQL database using a connection pool.
+             2. Begins a transaction with `BEGIN`.
+             3. Iterates through the array of food names from the request body:
+                - Executes an `UPDATE` query to decrement the quantity of each food item.
+                - Throws an error if the food item is not found in the database.
+             4. Commits the transaction if all updates succeed.
+             5. Rolls back the transaction if any error occurs during processing.
+             6. Releases the database client after the operation.
+             7. Returns a success message or an error response depending on the outcome.
+           - **Error Handling**:
+             - Logs and rolls back the transaction on errors during processing.
+             - Logs errors in establishing database connections or transaction handling.
+             - Returns a `500 Internal Server Error` response if the operation fails.
 
     - **`decrementIngredients/`**:
       - **`route.ts`**:
+        - `POST(request: Request)`
+          - **Purpose**: Processes a list of customer orders, retrieves the ingredients required for each food item, and updates the ingredient inventory 
+            in the database.
+          - **Parameters**:
+            - `request` (Request): The incoming HTTP request containing a JSON object with an `orders` array.
+          - **Logic**:
+            1. Extracts the `orders` array from the request body.
+            2. Establishes a connection to the PostgreSQL database using a connection pool.
+            3. Begins a transaction with `BEGIN`.
+            4. Iterates through each order and its associated items:
+               - Retrieves the `food_id` for each item.
+               - Fetches the `ingredient_id` for all ingredients required for the food item.
+               - Decrements the quantity of each ingredient in the database.
+            5. Commits the transaction if all updates succeed.
+            6. Rolls back the transaction if an error occurs during processing.
+            7. Releases the database client after the operation.
+            8. Returns a success message or an error response depending on the outcome.
+          - **Error Handling**:
+            - Logs errors encountered during database interactions or transaction handling.
+            - Returns a `500 Internal Server Error` response if the operation fails.
 
     - **`employeeLookup/`**:
       - **`route.ts`**:
+        - `POST(request: Request)`
+          - **Purpose**: Looks up an employee in the database by email and returns their details.
+          - **Parameters**:
+            - `request` (Request): The incoming HTTP request containing a JSON object with an `email` field.
+          - **Logic**:
+            1. Extracts the `email` field from the request body.
+            2. Validates the presence of the `email`. If missing, returns a `400 Bad Request` response.
+            3. Queries the `employees` table in the database for the provided email.
+            4. If a match is found, returns the employee's details (`employee_id`, `name`, `position`, `email`) in a JSON response.
+          - **Error Handling**:
+            - If no match is found, returns a `404 Not Found` response.
+            - Handles errors by logging them and returning a `500 Internal Server Error` response.
 
     - **`fetchAppetizers/`**:
       - **`route.ts`**:
+        - `GET()`
+          - **Purpose**: Fetches all food items categorized as "appetizers" from the database.
+          - **Logic**:
+            1. Executes a parameterized SQL query to select all records from the `food` table where `type = 'appetizer'`.
+            2. Returns the list of appetizers in a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchDrinks/`**:
       - **`route.ts`**:
+        - `GET()`
+          - **Purpose**: Fetches all food items categorized as "drinks" from the database.
+          - **Logic**:
+            1. Executes a parameterized SQL query to select all records from the `food` table where `type = 'drink'`.
+            2. Returns the list of drinks in a JSON response.
+          - **Error Handling**
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchEmployees/`**:
       - **`route.ts`**:
+        - `GET()`
+          - **Purpose**: Fetches all employee records from the database.
+          - **Logic**:
+            1. Executes a SQL query (`SELECT * FROM employees;`) to retrieve all rows from the `employees` table.
+            2. Returns the list of employees in a JSON response.
+          - **Error Handling**
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchEntrees/`**:
       - **`route.ts`**:
@@ -152,6 +224,25 @@ This sections provides the breakdown and organization of our project. While it i
 
   - **`appetizers/`**:
       - **`page.tsx`**:
+        - **Purpose**: Displays available appetizers, handles user interactions for selecting items, and integrates with the shopping cart functionality.
+          - **Key Features**:
+            - **State Management**:
+              - `appetizers`: Stores the list of fetched appetizers.
+              - `selectedAppetizer`: Tracks the currently selected appetizer.
+              - `shoppingData`: Context for managing cart items and pricing.
+            - **API Integration**:
+              - Fetches appetizers from the `/api/fetchAppetizers` endpoint and updates the `appetizers` state.
+            - **Dynamic Rendering**:
+              - Displays appetizers with details such as name, calories, stock status, and premium badge.
+              - Applies visual indicators for selected and out-of-stock items.
+            - **User Interaction**:
+              - Allows users to select appetizers by clicking or using the "Enter" key.
+              - Adds selected appetizers to the shopping cart, updating the cart context with new items and pricing.
+          - **Function: `removeSpace(str: string): string`**
+            - **Purpose**: Removes spaces from a given string.
+            - **Parameters**:
+              - `str` (string): The string to process.
+            - **Returns**: A string without spaces.
 
   - **`cashierView/`**:
       - **`page.tsx`**:
