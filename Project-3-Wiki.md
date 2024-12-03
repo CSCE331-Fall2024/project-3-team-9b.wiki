@@ -15,7 +15,7 @@ This sections provides the breakdown and organization of our project. While it i
 ### **`datasets/`**: Contains preprocessed datasets used to simulate customer queries and provide assistant responses for training or testing conversational assistants.
   - **`dataset_prepared.jsonl`**: A JSONL file containing simulated conversations about Panda Express menu items.
   
-- **`scrums/`**: Contains meeting notes documenting the progress and tasks discussed during Scrum meetings.
+### **`scrums/`**: Contains meeting notes documenting the progress and tasks discussed during Scrum meetings.
   - **`Scrum 10/25.pdf`**: Discusses the first meeting, where the team set up project organization and task assignments.
   - **`Scrum 10/28.pdf`**: Reviews the first sprint's progress, including database interaction and basic feature implementation like the login page.
   - **`Scrum 11/4.pdf`**: Reflects on Sprint 1 accomplishments, detailing progress on manager and cashier views, and planning for Sprint 2.
@@ -26,7 +26,7 @@ This sections provides the breakdown and organization of our project. While it i
   - **`Scrum 11/22.pdf`**: Discusses major updates, including the manager view and additional features like chatbot API integration.
   - **`Scrum 11/25.pdf`**: A final check-in before the presentation, focusing on completing and testing tasks, especially related to the manager view and chatbot dataset.
 
-- **`public/`**: Contains all image assets used across the project, including menu items, weather icons, and system graphics.
+### **`public/`**: Contains all image assets used across the project, including menu items, weather icons, and system graphics.
   - **Menu Items:**
     - **`ApplePieRoll.png`**: Image of Panda Express Apple Pie Roll dessert.
     - **`BeijingBeef.png`**: Beijing Beef dish with crispy beef and peppers.
@@ -72,7 +72,7 @@ This sections provides the breakdown and organization of our project. While it i
     - **`MenuBoard.png`**: Screenshot of the Panda Express menu board.
     - **`Plate.png`**: Example of a Panda Express plate option.
 
-- **`src/app`**:
+### **`src/app`**:
   - **`_components/`**:
     - **`login.js`**: Manages Google Login, decodes JWT tokens, and fetches employee data from the backend.
     - **`logout.js`**: Handles Google Logout by clearing session data and providing user feedback.
@@ -206,7 +206,7 @@ This sections provides the breakdown and organization of our project. While it i
       - **`page.tsx`**:
 
 
-- **Root Files**: The root directory contains configuration and setup files essential for managing and running the Panda Express POS project. Below is a detailed description of each file:
+### **Root Files**: The root directory contains configuration and setup files essential for managing and running the Panda Express POS project. Below is a detailed description of each file:
   - **`.env`**: Environment configuration file for storing sensitive data like API keys and environment variables.
   - **`.eslintrc.json`**: ESLint configuration file that enforces coding standards and best practices for the project. 
   - **`.gitignore`**: A file specifying files and directories to be ignored by Git.
