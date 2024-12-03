@@ -80,62 +80,118 @@ The repository is organized into several folders to help manage various componen
     - **`shoppingData.tsx`**: Manages the data structure and logic for items in the shopping cart, including quantity updates and data synchronization.
 
   - **`api/`**:
-    - **`chatBot`**:
-      - **`__`**:
+    - **`chatBot/`**:
+      - **`route.ts`**:
 
-    - **`checkout`**:
-      - **`__`**:
+    - **`checkout/`**:
+      - **`route.ts`**:
 
-    - **`decrementIngredients`**:
-      - **`__`**:
+    - **`decrementIngredients/`**:
+      - **`route.ts`**:
 
-    - **`employeeLookup`**:
-      - **`__`**:
+    - **`employeeLookup/`**:
+      - **`route.ts`**:
 
-    - **`fetchAppetizers`**:
-      - **`__`**:
+    - **`fetchAppetizers/`**:
+      - **`route.ts`**:
 
-    - **`fetchDrinks`**:
-      - **`__`**:
+    - **`fetchDrinks/`**:
+      - **`route.ts`**:
 
-    - **`fetchEmployees`**:
-      - **`__`**:
+    - **`fetchEmployees/`**:
+      - **`route.ts`**:
 
-    - **`fetchEntrees`**:
-      - **`__`**:
+    - **`fetchEntrees/`**:
+      - **`route.ts`**:
 
-    - **`fetchInventory`**:
-      - **`__`**:
+    - **`fetchInventory/`**:
+      - **`route.ts`**:
 
-    - **`fetchItemIngredientCount`**:
-      - **`__`**:
+    - **`fetchItemIngredientCount/`**:
+      - **`route.ts`**:
 
-    - **`fetchPeakSalesDay`**:
-      - **`__`**:
+    - **`fetchPeakSalesDay/`**:
+      - **`route.ts`**:
 
-    - **`fetchRealisticSalesHistory`**:
-      - **`__`**:
+    - **`fetchRealisticSalesHistory/`**:
+      - **`route.ts`**:
 
-    - **`fetchSides`**:
-      - **`__`**:
+    - **`fetchSides/`**:
+      - **`route.ts`**:
 
-    - **`fetchSizes`**:
-      - **`__`**:
+    - **`fetchSizes/`**:
+      - **`route.ts`**:
 
-    - **`fetchWeather`**:
-      - **`__`**:
+    - **`fetchWeather/`**:
+      - **`route.ts`**:
 
-    - **`fetchWeeklySalesHistory`**:
-      - **`__`**:
+    - **`fetchWeeklySalesHistory/`**:
+      - **`route.ts`**:
 
-    - **`fetchXReport`**:
-      - **`__`**:
+    - **`fetchXReport/`**:
+      - **`route.ts`**:
 
-    - **`fetchZReport`**:
-      - **`__`**:
+    - **`fetchZReport/`**:
+      - **`route.ts`**:
 
-    - **`finishCashierTransaction`**:
-      - **`__`**:
+    - **`finishCashierTransaction/`**:
+      - **`route.ts`**:
+
+  - **`appetizers/`**:
+      - **`page.tsx`**:
+
+  - **`cashierView/`**:
+      - **`page.tsx`**:
+
+  - **`chatBotView/`**:
+      - **`page.tsx`**:
+
+  - **`customerView/`**:
+      - **`page.tsx`**:
+
+  - **`drinks/`**:
+      - **`page.tsx`**:
+
+  - **`employees/`**:
+      - **`page.tsx`**:
+
+  - **`entrees/`**:
+      - **`page.tsx`**:
+
+  - **`inventory/`**:
+      - **`page.tsx`**:
+
+  - **`itemIngredientCount/`**:
+      - **`page.tsx`**:
+
+  - **`managerView/`**:
+      - **`page.tsx`**:
+
+  - **`menuBoardView/`**:
+      - **`page.tsx`**:
+
+  - **`peakSalesDay/`**:
+      - **`page.tsx`**:
+
+  - **`realisticSalesHistory/`**:
+      - **`page.tsx`**:
+
+  - **`sides/`**:
+      - **`page.tsx`**:
+
+  - **`weather/`**:
+      - **`page.tsx`**:
+      - **`WeatherWidget.tsx`**:
+
+  - **`weeklySalesHistory/`**:
+      - **`page.tsx`**:
+
+  - **`xReport/`**:
+      - **`page.tsx`**:
+
+  - **`zReport/`**:
+      - **`page.tsx`**:
+
 
 - **Root Files**: The root directory contains configuration and setup files essential for managing and running the Panda Express POS project. Below is a detailed description of each file:
   - **`.env`**: Environment configuration file for storing sensitive data like API keys and environment variables.
