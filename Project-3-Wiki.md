@@ -359,25 +359,42 @@ This sections provides the breakdown and organization of our project. While it i
 
     - **`appetizers/`**:
       - **`page.tsx`**:
-        - **Purpose**: Displays available appetizers, handles user interactions for selecting items, and integrates with the shopping cart functionality.
-          - **Key Features**:
-            - **State Management**:
-              - `appetizers`: Stores the list of fetched appetizers.
-              - `selectedAppetizer`: Tracks the currently selected appetizer.
-              - `shoppingData`: Context for managing cart items and pricing.
-            - **API Integration**:
-              - Fetches appetizers from the `/api/fetchAppetizers` endpoint and updates the `appetizers` state.
-            - **Dynamic Rendering**:
-              - Displays appetizers with details such as name, calories, stock status, and premium badge.
-              - Applies visual indicators for selected and out-of-stock items.
-            - **User Interaction**:
-              - Allows users to select appetizers by clicking or using the "Enter" key.
-              - Adds selected appetizers to the shopping cart, updating the cart context with new items and pricing.
-          - **Function: `removeSpace(str: string): string`**
-            - **Purpose**: Removes spaces from a given string.
-            - **Parameters**:
-              - `str` (string): The string to process.
-            - **Returns**: A string without spaces.
+        - **Component: `Appetizers`**
+          - **Purpose**: Displays available appetizers, allows customers to select an appetizer, and adds it to the shopping cart.
+          - **Logic**:
+            - Fetches appetizers using `/api/fetchAppetizers` API.
+            - Updates the shopping cart with the selected appetizer and its price.
+            - Highlights the selected appetizer with a visual indicator.
+          - **State Variables**:
+            - `appetizers`: Array of appetizers fetched from the backend.
+            - `selectedAppetizer`: Tracks the currently selected appetizer.
+            - `shoppingData`: Context for managing cart data, including items and total price.
+
+        - **Function: `removeSpace(str: string)`**
+          - **Purpose**: Removes spaces from a string (used to format image file paths).
+          - **Logic**:
+            - Uses `str.replace(/\s/g, '')` to replace all spaces with an empty string.
+
+        - **Function: `useEffect` (Fetching Appetizers)**
+          - **Purpose**: Fetches appetizer data from the backend when the component mounts.
+          - **Logic**:
+            1. Sends a `GET` request to `/api/fetchAppetizers`.
+            2. Updates the `appetizers` state with the fetched data.
+
+        - **Function: `handleAppetizerSelect(foodId: number)`**
+          - **Purpose**: Toggles the selection of an appetizer by its `food_id`.
+          - **Logic**:
+            - If the clicked appetizer is already selected, deselect it.
+            - Otherwise, set it as the selected appetizer.
+
+        - **Function: `handleAddToCart()`**
+          - **Purpose**: Adds the selected appetizer to the shopping cart.
+          - **Logic**:
+            1. Finds the currently selected appetizer from the `appetizers` array.
+            2. Updates `shoppingData`:
+               - Increments the total price by `$2`.
+               - Adds the selected appetizer (formatted as `food_name + "/a"`) to the cart.
+            3. Deselects the appetizer after adding it to the cart.
 
   - **`cashierView/`**:
       - **`page.tsx`**:
