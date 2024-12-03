@@ -82,7 +82,7 @@ This sections provides the breakdown and organization of our project. While it i
   - **`api/`**:
     - **`chatBot/`**:
       - **`route.ts`**:
-        - `POST(req: Request)`
+        - **Function: `POST(req: Request)`**
           - **Purpose**: Handles POST requests to the API route, processes user input, and returns a response from the OpenAI API.
           - **Parameters**:
             - `req` (Request): The incoming HTTP request object containing the user's message in the body.
@@ -98,7 +98,7 @@ This sections provides the breakdown and organization of our project. While it i
 
     - **`checkout/`**:
       - **`route.ts`**:
-        - `POST(request: Request)`
+        - **Function: `POST(request: Request)`**
            - **Purpose**: Processes a list of food items from the request, decrements their quantities in the database, and handles errors with 
              transaction management.
            - **Parameters**:
@@ -120,7 +120,7 @@ This sections provides the breakdown and organization of our project. While it i
 
     - **`decrementIngredients/`**:
       - **`route.ts`**:
-        - `POST(request: Request)`
+        - **Function: `POST(request: Request)`**
           - **Purpose**: Processes a list of customer orders, retrieves the ingredients required for each food item, and updates the ingredient inventory 
             in the database.
           - **Parameters**:
@@ -143,7 +143,7 @@ This sections provides the breakdown and organization of our project. While it i
 
     - **`employeeLookup/`**:
       - **`route.ts`**:
-        - `POST(request: Request)`
+        - **Function: `POST(request: Request)`**
           - **Purpose**: Looks up an employee in the database by email and returns their details.
           - **Parameters**:
             - `request` (Request): The incoming HTTP request containing a JSON object with an `email` field.
@@ -158,7 +158,7 @@ This sections provides the breakdown and organization of our project. While it i
 
     - **`fetchAppetizers/`**:
       - **`route.ts`**:
-        - `GET()`
+        - **Function: `GET()`**
           - **Purpose**: Fetches all food items categorized as "appetizers" from the database.
           - **Logic**:
             1. Executes a parameterized SQL query to select all records from the `food` table where `type = 'appetizer'`.
@@ -168,61 +168,196 @@ This sections provides the breakdown and organization of our project. While it i
 
     - **`fetchDrinks/`**:
       - **`route.ts`**:
-        - `GET()`
+        - **Function: `GET()`**
           - **Purpose**: Fetches all food items categorized as "drinks" from the database.
           - **Logic**:
             1. Executes a parameterized SQL query to select all records from the `food` table where `type = 'drink'`.
             2. Returns the list of drinks in a JSON response.
-          - **Error Handling**
+          - **Error Handling**:
             - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchEmployees/`**:
       - **`route.ts`**:
-        - `GET()`
+        - **Function: `GET()`**
           - **Purpose**: Fetches all employee records from the database.
           - **Logic**:
             1. Executes a SQL query (`SELECT * FROM employees;`) to retrieve all rows from the `employees` table.
             2. Returns the list of employees in a JSON response.
-          - **Error Handling**
+          - **Error Handling**:
             - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchEntrees/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Fetches all food items categorized as "entrees" from the database.
+          - **Logic**:
+            1. Executes a parameterized SQL query to select all records from the `food` table where `type = 'entree'`.
+            2. Returns the list of entrees in a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchInventory/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Fetches all ingredient records from the database.
+          - **Logic**:
+            1. Executes a SQL query (`SELECT * FROM ingredients;`) to retrieve all rows from the `ingredients` table.
+            2. Returns the list of ingredients in a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchItemIngredientCount/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Fetches the total number of ingredients used in each menu item from the database.
+          - **Logic**:
+            1. Executes a SQL query that joins the `Food`, `Food_Ingredients`, and `Ingredients` tables to count the number of ingredients associated 
+               with each menu item (`Food_Name`).
+            2. Groups the results by `Food_Name` to calculate the total ingredients used per menu item.
+            3. Returns the results in a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchPeakSalesDay/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Fetches the top 10 days with the highest total sales from the database.
+          - **Logic**:
+            1. Executes a SQL query that:
+               - Groups transactions by their date (`Transaction_Date`).
+               - Sums the total prices (`Total_Price`) of transactions for each date.
+               - Orders the results in descending order of total sales.
+               - Limits the results to the top 10 days with the highest sales.
+            2. Returns the results in a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchRealisticSalesHistory/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Fetches hourly sales data, including total orders and revenue, grouped by hour of the day.
+          - **Logic**:
+            1. Executes a SQL query that:
+               - Extracts the hour from the transaction time (`Time`).
+               - Groups transactions by the hour of the day.
+               - Counts the total number of transactions (`Transaction_ID`) for each hour.
+               - Sums the total prices (`Total_Price`) of transactions for each hour.
+               - Orders the results by the hour of the day.
+            2. Returns the results in a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchSides/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Fetches all food items categorized as "sides" from the database.
+          - **Logic**:
+            1. Executes a parameterized SQL query to select all records from the `food` table where `type = 'side'`.
+            2. Returns the list of sides in a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchSizes/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Fetches all size records from the database.
+          - **Logic**:
+            1. Executes a SQL query (`SELECT * FROM sizes;`) to retrieve all rows from the `sizes` table.
+            2. Returns the list of sizes in a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchWeather/`**:
       - **`route.ts`**:
+        - **Function: `GET(request: Request)`**
+          - **Purpose**: Retrieves current weather information for a specified city.
+          - **Logic**:
+            1. Parses the city name from the query parameters in the request URL.
+            2. Validates the presence of the `city` parameter.
+            3. Fetches the latitude and longitude for the city using the `open-meteo` geocoding API.
+            4. Fetches the current weather data for the city's coordinates using the `open-meteo` weather API.
+            5. Maps the weather condition to an appropriate icon URL and structures the response.
+            6. Returns the weather data as a JSON object.
+          - **Error Handling**:
+            - Returns a `400 Bad Request` if the `city` parameter is missing.
+            - Logs errors and returns a `500 Internal Server Error` response for failures during geolocation or weather data fetching.
 
     - **`fetchWeeklySalesHistory/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Retrieves the weekly sales history, including the total number of orders grouped by week number.
+          - **Logic**:
+            1. Executes a SQL query that:
+               - Extracts the week number from the `Transaction_Date` field using `EXTRACT(WEEK FROM Transaction_Date)`.
+               - Groups transactions by week number.
+               - Counts the total number of transactions (`Transaction_ID`) for each week.
+               - Orders the results by week number in ascending order.
+            2. Returns the grouped data as a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
 
     - **`fetchXReport/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Generates an X-Report summarizing hourly sales and the top employee for each hour on a specific transaction date.
+          - **Logic**:
+            1. Defines a `WITH` query using two Common Table Expressions (CTEs):
+               - **`RankedEmployees`**:
+                 - Calculates the total orders and sales for each employee grouped by the hour of the day.
+                 - Ranks employees for each hour based on the number of orders they handled.
+               - **`HourlyTotals`**:
+                 - Aggregates total sales for each hour of the specified transaction date.
+            2. Joins the CTEs to retrieve the top-ranked employee for each hour along with the total sales.
+            3. Formats the `total_sales_for_hour` field as a string with two decimal places.
+            4. Returns the report as a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query or formatting fails.
 
     - **`fetchZReport/`**:
       - **`route.ts`**:
+        - **Function: `GET()`**
+          - **Purpose**: Generates a Z-Report summarizing total sales for the day and details about the top-performing employee.
+          - **Logic**:
+            1. Defines a `WITH` query using two Common Table Expressions (CTEs):
+               - **`DaySummary`**:
+                 - Groups transactions by employee and calculates the total orders and sales for each employee.
+                 - Assigns a rank to each employee based on the number of orders they handled (descending).
+               - **`TotalSalesForDay`**:
+                 - Calculates the total sales for the specified transaction date.
+            2. Combines the CTEs to retrieve the top-ranked employee and the total sales for the day.
+            3. Returns the report as a JSON response.
+          - **Error Handling**:
+            - Logs errors and returns a `500 Internal Server Error` response if the query fails.
+            - Returns a message if no transactions are found for the specified date.
 
     - **`finishCashierTransaction/`**:
       - **`route.ts`**:
+        - **Function: `POST(req: Request)`**
+          - **Purpose**: Submits a new transaction, including associated orders and food items, to the database.
+          - **Logic**:
+            1. Parses the transaction details (`employeeId`, `orders`, and `totalPrice`) from the request body.
+            2. Begins a database transaction to ensure all operations are atomic.
+            3. Retrieves and increments the last `transaction_id` from the `transactions` table.
+            4. Inserts the transaction details into the `transactions` table.
+            5. Retrieves and increments the last `order_id` from the `orders` table.
+            6. For each item in the order:
+               - Fetches the corresponding `food_id` from the `food` table.
+               - Calculates the price for premium or appetizer items.
+               - Inserts the order details into the `orders` table with the incremented `order_id`.
+            7. Commits the transaction if all operations are successful.
+            8. Rolls back the transaction if an error occurs.
+            9. Returns the transaction ID and a success message as a JSON response.
+          - **Error Handling**:
+            - Rolls back the transaction on any error during database operations.
+            - Logs errors and returns a `500 Internal Server Error` response with an appropriate message.
 
-  - **`appetizers/`**:
+        - **Function: `getSizeId(size: string): number`**
+          - **Purpose**: Maps size names (e.g., "Bowl", "Plate") to their corresponding size IDs.
+          - **Logic**:
+            - Uses a `switch` statement to return the appropriate size ID.
+            - Throws an error if the size is invalid.
+
+    - **`appetizers/`**:
       - **`page.tsx`**:
         - **Purpose**: Displays available appetizers, handles user interactions for selecting items, and integrates with the shopping cart functionality.
           - **Key Features**:
