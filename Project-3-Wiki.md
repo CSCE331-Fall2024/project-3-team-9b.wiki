@@ -76,13 +76,13 @@ Contains all image assets used across the project, including menu items, weather
     - **`Plate.png`**: Example of a Panda Express plate option.
 
 ### **`src/app`**:
-  #### **`_components/`**:
+  - **`_components/`**:
     - **`login.js`**: Manages Google Login, decodes JWT tokens, and fetches employee data from the backend.
     - **`logout.js`**: Handles Google Logout by clearing session data and providing user feedback.
     - **`shoppingCart.tsx`**: Displays and manages the shopping cart, including item adjustments and dynamic price updates.
     - **`shoppingData.tsx`**: Manages the data structure and logic for items in the shopping cart, including quantity updates and data synchronization.
 
-  #### **`api/`**:
+  - **`api/`**:
     - **`chatBot/`**:
       - **`route.ts`**:
         - **Function: `POST(req: Request)`**
