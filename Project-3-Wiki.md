@@ -10,9 +10,9 @@ Welcome to the `project-3-team-9b` repository! This project is a software soluti
 ---
 
 ## Project Folder Structure
-The repository is organized into several folders to help manage various components of the project:
+This sections provides the breakdown and organization of our project. While it is clearly large that is due to the fact that this is a very large project and took roughly two months of effort. It is import to note that many of the small file received a quick and concise summary while the larger files that we spent more time on received the class and function breakdown. The following is the project breakdown into the several folders and many files that make it up:
 
-- **`datasets/`**: Contains preprocessed datasets used to simulate customer queries and provide assistant responses for training or testing conversational assistants.
+### **`datasets/`**: Contains preprocessed datasets used to simulate customer queries and provide assistant responses for training or testing conversational assistants.
   - **`dataset_prepared.jsonl`**: A JSONL file containing simulated conversations about Panda Express menu items.
   
 - **`scrums/`**: Contains meeting notes documenting the progress and tasks discussed during Scrum meetings.
@@ -82,6 +82,19 @@ The repository is organized into several folders to help manage various componen
   - **`api/`**:
     - **`chatBot/`**:
       - **`route.ts`**:
+        - `POST(req: Request)`
+          - **Purpose**: Handles POST requests to the API route, processes user input, and returns a response from the OpenAI API.
+          - **Parameters**:
+            - `req` (Request): The incoming HTTP request object containing the user's message in the body.
+          - **Logic**:
+            1. Parses the request body to extract the `message` field.
+            2. Validates the presence of the `message`. If missing, returns a `400 Bad Request` response with an error message.
+            3. Sends the message to the OpenAI API using the fine-tuned GPT-3.5-turbo model.
+            4. Retrieves the assistant's reply from the API response.
+            5. If the reply is missing, returns a `500 Internal Server Error` response with an error message.
+            6. Returns the generated reply in a JSON response.
+          - **Error Handling**:
+            - Logs errors to the console and returns a `500 Internal Server Error` response if the request fails.
 
     - **`checkout/`**:
       - **`route.ts`**:
